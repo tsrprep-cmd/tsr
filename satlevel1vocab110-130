@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAT Vocabulary: Level 1 (110-130)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #52525b;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .a4-page {
+            background: white;
+            width: 210mm;
+            min-height: 297mm;
+            padding: 20mm;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        select {
+            appearance: none;
+            background-color: #f9fafb;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            padding: 6px 10px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: auto;
+            min-width: 160px; 
+            max-width: 100%;
+            display: inline-block;
+            color: #374151;
+            margin: 0 5px;
+        }
+        
+        select:not(:disabled):hover { 
+            background-color: #f3f4f6; border-color: #9ca3af; 
+        }
+        
+        select:focus { 
+            outline: none; border-color: #7c3aed; box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1); 
+        }
+
+        /* Styles for disabled inputs (Locked state) */
+        select:disabled {
+            background-color: #f3f4f6;
+            color: #1f2937;
+            cursor: not-allowed;
+            border-color: #e5e7eb;
+            font-weight: 500;
+            opacity: 1;
+            -webkit-text-fill-color: #1f2937;
+        }
+        
+        input:disabled {
+            background-color: white;
+            color: #1f2937;
+            border-bottom: 1px solid transparent;
+        }
+
+        .vocab-highlight {
+            font-weight: 800;
+            color: #581c87;
+            background-color: #f3e8ff;
+            padding: 0 2px;
+            border-radius: 2px;
+        }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .a4-page { box-shadow: none; margin: 0; width: 100%; padding: 15mm; }
+            .no-print { display: none !important; }
+            * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            select { border: 1px solid #ddd; background: none; }
+            select option[value=""] { display: none; }
+        }
+
+        /* Mobile Adjustments */
+        @media screen and (max-width: 768px) {
+            .a4-page { width: 100%; padding: 15px; min-height: auto; }
+            body { padding: 10px; }
+            select { width: 100%; margin: 5px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="a4-page" id="worksheet-content">
+        
+        <!-- Header -->
+        <header class="border-b-2 border-purple-800 pb-4 mb-6 flex flex-col md:flex-row justify-between items-start">
+            <div>
+                <h1 class="text-2xl font-bold text-purple-900 uppercase tracking-tight">SAT LEVEL 1 VOCABULARY</h1>
+                <p class="text-purple-600 font-bold text-sm">№110-130</p>
+            </div>
+            <div class="text-right w-full md:w-auto mt-2 md:mt-0">
+                <input type="text" id="student-name" placeholder="Student Name" class="block w-full md:w-48 text-right border-b border-gray-300 focus:border-purple-600 outline-none text-sm py-1 bg-transparent placeholder-gray-400 font-bold text-lg text-gray-800">
+                <div id="date-display" class="text-xs text-gray-500 mt-1"></div>
+            </div>
+        </header>
+
+        <!-- Word Bank -->
+        <div class="mb-6 p-3 bg-purple-50 rounded-lg border border-purple-100 text-xs text-gray-700">
+            <strong class="text-purple-900 uppercase tracking-wide block mb-2">Word Bank</strong>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-y-1 gap-x-2 font-medium" id="word-bank-grid"></div>
+        </div>
+
+        <!-- Task 1: Context -->
+        <section class="mb-5">
+            <h2 class="text-sm font-bold text-gray-900 mb-2 border-l-4 border-purple-600 pl-2 uppercase">1. Context Clues</h2>
+            <div id="task-1" class="space-y-2 text-sm pl-2"></div>
+        </section>
+
+        <!-- Task 2: Matching -->
+        <section class="mb-5">
+            <h2 class="text-sm font-bold text-gray-900 mb-2 border-l-4 border-purple-600 pl-2 uppercase">2. Definitions</h2>
+            <div id="task-2" class="space-y-2 text-sm pl-2"></div>
+        </section>
+
+        <!-- Task 3: Synonyms -->
+        <section class="mb-5">
+            <h2 class="text-sm font-bold text-gray-900 mb-2 border-l-4 border-purple-600 pl-2 uppercase">3. Synonyms & Concepts</h2>
+            <div id="task-3" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm pl-2"></div>
+        </section>
+
+        <!-- Task 4: Reading Passage -->
+        <section class="mb-5 break-inside-avoid">
+            <h2 class="text-sm font-bold text-gray-900 mb-2 border-l-4 border-purple-600 pl-2 uppercase">4. Reading Comprehension</h2>
+            <div class="bg-gray-50 p-4 rounded-lg border border-gray-200 text-sm leading-relaxed text-gray-800 text-justify">
+                <p>
+                    The dark storm clouds were an <span class="vocab-highlight">ominous</span> sign, creating a sense of <span class="vocab-highlight">foreboding</span> in the village. 
+                    The king decided to <span class="vocab-highlight">convene</span> his advisors to discuss the <span class="vocab-highlight">adverse</span> weather conditions that threatened the harvest. 
+                    Ignoring the problem would only <span class="vocab-highlight">exacerbate</span> the food shortage. 
+                    He refused to <span class="vocab-highlight">yield</span> to panic, even though some advisors were <span class="vocab-highlight">erratic</span> in their suggestions. 
+                    Instead, he ordered them to <span class="vocab-highlight">expedite</span> the distribution of grain to the people.
+                </p>
+                
+                <!-- Comprehension Questions -->
+                <div id="task-4-questions" class="mt-4 pt-3 border-t border-gray-200">
+                    <p class="text-xs font-bold text-purple-700 uppercase mb-2">Comprehension Check:</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Task 5: Real-World Scenarios -->
+        <section class="mb-8 break-inside-avoid">
+            <h2 class="text-sm font-bold text-gray-900 mb-2 border-l-4 border-purple-600 pl-2 uppercase">5. Real-World Scenarios</h2>
+            <p class="text-xs text-gray-500 mb-2 pl-2">Select the best word for each situation.</p>
+            <div id="task-5" class="grid grid-cols-1 gap-3 text-sm pl-2"></div>
+        </section>
+
+        <!-- Final Report Card -->
+        <div id="report-card" class="hidden mt-8 border-2 border-gray-900 p-6 rounded-xl bg-white break-inside-avoid shadow-lg print:shadow-none">
+            <div class="flex justify-between items-center border-b pb-4 mb-4">
+                <div>
+                    <h3 class="font-bold text-xl text-purple-900 uppercase tracking-widest">Performance Report</h3>
+                    <p class="text-xs text-gray-500">Official Student Record</p>
+                </div>
+                <div class="text-right">
+                    <p class="text-sm text-gray-600">Total Score</p>
+                    <p class="text-4xl font-black text-purple-600" id="total-grade">0%</p>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-8 text-sm">
+                <div>
+                    <p class="font-bold text-gray-700 mb-2">Section Breakdown:</p>
+                    <ul class="space-y-1 text-gray-600">
+                        <li class="flex justify-between"><span>1. Context Clues:</span> <span id="score-t1" class="font-bold">0/6</span></li>
+                        <li class="flex justify-between"><span>2. Definitions:</span> <span id="score-t2" class="font-bold">0/5</span></li>
+                        <li class="flex justify-between"><span>3. Synonyms:</span> <span id="score-t3" class="font-bold">0/7</span></li>
+                        <li class="flex justify-between"><span>4. Reading:</span> <span id="score-t4" class="font-bold">0/2</span></li>
+                        <li class="flex justify-between"><span>5. Scenarios:</span> <span id="score-t5" class="font-bold">0/3</span></li>
+                    </ul>
+                </div>
+                <div class="flex flex-col justify-end text-right">
+                    <p class="text-xs text-gray-400 mb-1">Date Completed</p>
+                    <p id="timestamp-final" class="font-medium text-gray-800"></p>
+                    <p id="student-signature" class="mt-4 border-t border-gray-300 pt-1 text-xs text-gray-400">Student Signature</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Controls -->
+    <div class="fixed bottom-6 right-6 flex flex-col gap-3 no-print z-50">
+        <button id="check-btn" onclick="submitAndLock()" class="bg-purple-600 hover:bg-purple-700 text-white px-8 py-4 rounded-full font-bold shadow-xl transition-transform transform hover:scale-105 flex items-center gap-2 border-2 border-white ring-2 ring-purple-600">
+            <span class="text-lg">🔒 Submit & Lock</span>
+        </button>
+        
+        <button id="print-btn" onclick="window.print()" class="hidden bg-gray-800 hover:bg-gray-900 text-white px-6 py-3 rounded-full font-bold shadow-lg border border-gray-600 transition-transform transform hover:scale-105 flex items-center gap-2">
+            <span>📄 Download PDF / Print Result</span>
+        </button>
+    </div>
+
+    <script>
+        // Unique storage key for 110-130
+        const STORAGE_KEY = 'sat_vocab_110_130_results_v3';
+
+        // === DATA SOURCE ===
+        
+        // Categorized for smarter distractors
+        const wordCategories = {
+            verbs: ["Perpetuate", "Depict", "Exacerbate", "Expedite", "Monetize", "Occupy", "Convene", "Yield"],
+            adjectives: ["Adverse", "Ominous", "Erratic", "Sedentary", "Palatable", "Credible", "Inconsequential", "Opulent", "Callous"],
+            nouns: ["Manifestations", "Foreboding", "Aversion"]
+        };
+
+        const fullWordList = [
+            ...wordCategories.verbs, ...wordCategories.adjectives, ...wordCategories.nouns
+        ];
+
+        const task1Data = [
+            { text: "We paid an extra fee to _______ the shipping process so the package would arrive tomorrow.", ans: "Expedite" },
+            { text: "She checked multiple sources to ensure the information was _______.", ans: "Credible" },
+            { text: "Don't scratch the mosquito bite; you will only _______ the itching.", ans: "Exacerbate" },
+            { text: "The details were _______ to the main story, so the editor removed them.", ans: "Inconsequential" },
+            { text: "Doctors warn that a _______ lifestyle with little exercise is bad for your health.", ans: "Sedentary" },
+            { text: "The website tries to _______ its traffic by showing advertisements.", ans: "Monetize" }
+        ];
+
+        const task2Data = [
+            { def: "Giving the impression that something bad or unpleasant is going to happen.", ans: "Ominous" },
+            { def: "Not even or regular in pattern or movement; unpredictable.", ans: "Erratic" },
+            { def: "A strong dislike or disinclination.", ans: "Aversion" },
+            { def: "Ostentatiously rich and luxurious or lavish.", ans: "Opulent" },
+            { def: "Showing or having an insensitive and cruel disregard for others.", ans: "Callous" }
+        ];
+
+        const task3Data = [
+            { word: "Adverse", type: "Synonym", ans: "Unfavorable / Harmful" },
+            { word: "Perpetuate", type: "Meaning", ans: "Make something continue indefinitely" },
+            { word: "Depict", type: "Synonym", ans: "Show / Represent" },
+            { word: "Yield", type: "Meaning", ans: "Produce or provide" },
+            { word: "Manifestations", type: "Synonym", ans: "Signs / Appearances" },
+            { word: "Occupy", type: "Synonym", ans: "Fill / Reside in" },
+            { word: "Convene", type: "Meaning", ans: "Come or bring together" }
+        ];
+        
+        // NEW Task 4 Data with trickier distractors
+        const task4Data = [
+            { 
+                question: "When the king refused to 'yield to panic', he refused to...", 
+                ans: "Give in to fear", 
+                options: ["Give in to fear", "Produce more grain", "Stop the harvest", "Convene a meeting"] // "Produce" is another meaning of yield, confusing!
+            },
+            { 
+                question: "Why did the king want to 'expedite' the distribution?", 
+                ans: "To speed it up", 
+                options: ["To speed it up", "To carefully plan it", "To monetize it", "To stop it completely"] 
+            }
+        ];
+
+        // NEW Task 5 Data with plausible distractors
+        const task5Data = [
+            { 
+                scenario: "You hate broccoli and refuse to eat it. You have an _______ to it.", 
+                ans: "Aversion", 
+                options: ["Aversion", "Adversary", "Adverse", "Manifestation"] // Similar sounding words (Adverse/Adversary)
+            },
+            { 
+                scenario: "The chef made the medicine taste sweet so it would be more _______ for the child.", 
+                ans: "Palatable", 
+                options: ["Palatable", "Credible", "Opulent", "Callous"] 
+            },
+            { 
+                scenario: "A billionaire's mansion filled with gold statues and velvet curtains is very _______.", 
+                ans: "Opulent", 
+                options: ["Opulent", "Ominous", "Sedentary", "Erratic"] 
+            }
+        ];
+
+        // === LOGIC ===
+        function shuffle(array) { return array.sort(() => Math.random() - 0.5); }
+
+        function populateWordBank() {
+            const bank = document.getElementById('word-bank-grid');
+            [...fullWordList].sort().forEach((word, index) => {
+                let span = document.createElement('span');
+                span.innerText = `${index + 1}. ${word}`;
+                bank.appendChild(span);
+            });
+            
+            const now = new Date();
+            document.getElementById('date-display').innerText = now.toLocaleDateString();
+        }
+
+        // Smart Options Generation: Prefers same category
+        function getSmartOptions(correct) {
+            let category = null;
+            if (wordCategories.verbs.includes(correct)) category = wordCategories.verbs;
+            else if (wordCategories.adjectives.includes(correct)) category = wordCategories.adjectives;
+            else if (wordCategories.nouns.includes(correct)) category = wordCategories.nouns;
+            else category = fullWordList; // Fallback
+
+            // Get distractors from same category first
+            let pool = category.filter(w => w !== correct);
+            
+            // If not enough in category, fill with randoms from full list
+            if (pool.length < 3) {
+                let others = fullWordList.filter(w => w !== correct && !pool.includes(w));
+                pool = [...pool, ...others];
+            }
+
+            pool = shuffle(pool);
+            let distractors = pool.slice(0, 3); // LIMIT TO 3 DISTRACTORS
+            return shuffle([...distractors, correct]); // TOTAL 4 OPTIONS
+        }
+
+        function createSelect(correct, options) {
+            let select = document.createElement('select');
+            select.dataset.correct = correct;
+            let def = document.createElement('option');
+            def.text = "Select..."; def.value = ""; def.selected = true; def.disabled = true; def.hidden = true;
+            select.add(def);
+            options.forEach(opt => {
+                let o = document.createElement('option'); o.value = opt; o.text = opt; select.add(o);
+            });
+            return select;
+        }
+
+        function renderTasks() {
+            // Render Task 1
+            const t1 = document.getElementById('task-1');
+            task1Data.forEach((item, i) => {
+                let row = document.createElement('div');
+                row.className = "flex items-baseline gap-2 mb-2 pb-2 border-b border-gray-100";
+                row.innerHTML = `<span class="font-bold text-gray-400 w-6">${i+1}.</span>`;
+                let span = document.createElement('div'); span.className = "w-full leading-8";
+                let parts = item.text.split('_______');
+                span.append(parts[0], createSelect(item.ans, getSmartOptions(item.ans)), parts[1] || ".");
+                row.appendChild(span); t1.appendChild(row);
+            });
+
+            // Render Task 2
+            const t2 = document.getElementById('task-2');
+            task2Data.forEach((item, i) => {
+                let row = document.createElement('div');
+                row.className = "flex justify-between items-center gap-2 p-2 bg-white border border-gray-100 rounded";
+                let d = document.createElement('div'); d.className = "flex-1"; 
+                d.innerHTML = `<span class="font-bold text-purple-600 mr-2">${i+1}.</span>${item.def}`;
+                let s = createSelect(item.ans, getSmartOptions(item.ans)); 
+                s.style.width = "auto";
+                row.append(d, s); t2.appendChild(row);
+            });
+
+            // Render Task 3
+            const t3 = document.getElementById('task-3');
+            task3Data.forEach(item => {
+                let card = document.createElement('div');
+                card.className = "bg-white p-3 rounded border border-gray-200 flex justify-between items-center";
+                let left = document.createElement('div');
+                left.innerHTML = `<div class="font-bold text-purple-900">${item.word}</div><div class="text-[10px] text-gray-500 uppercase tracking-wide">${item.type}</div>`;
+                
+                // For Task 3 (Synonyms), we also use smart options but based on the answer KEY (the synonym phrase is hard to categorize, so we rely on the target WORD for context or just use random from Task 3 set)
+                // Actually, for Task 3 it is harder because options are meanings. 
+                // Let's use other Task 3 ANSWERS as distractors.
+                let allTask3Ans = task3Data.map(t => t.ans);
+                let distractors = shuffle(allTask3Ans.filter(a => a !== item.ans)).slice(0, 3);
+                let opts = shuffle([...distractors, item.ans]);
+                
+                let s = createSelect(item.ans, opts); 
+                s.style.width = "160px";
+                card.append(left, s); t3.appendChild(card);
+            });
+
+            // Render Task 4 Questions
+            const t4 = document.getElementById('task-4-questions');
+            task4Data.forEach((item, i) => {
+                let row = document.createElement('div');
+                row.className = "flex flex-col md:flex-row md:items-center gap-2 mb-2";
+                
+                let qText = document.createElement('span');
+                qText.className = "text-sm text-gray-700 font-medium flex-1";
+                qText.innerText = `${i+1}. ${item.question}`;
+                
+                let s = createSelect(item.ans, shuffle(item.options));
+                s.className += " md:w-48 bg-white border-purple-200";
+                s.dataset.section = "task4";
+
+                row.appendChild(qText);
+                row.appendChild(s);
+                t4.appendChild(row);
+            });
+
+            // Render Task 5
+            const t5 = document.getElementById('task-5');
+            task5Data.forEach((item, i) => {
+                let row = document.createElement('div');
+                row.className = "bg-purple-50 p-3 rounded-lg border border-purple-100 flex flex-col md:flex-row md:items-center justify-between gap-3";
+                let textDiv = document.createElement('div');
+                textDiv.className = "text-gray-800 font-medium flex-1";
+                textDiv.innerHTML = `<span class="font-bold text-purple-600 mr-2">Scenario ${i+1}:</span>${item.scenario}`;
+                let s = createSelect(item.ans, shuffle(item.options)); 
+                s.dataset.section = "task5"; 
+                row.appendChild(textDiv);
+                row.appendChild(s);
+                t5.appendChild(row);
+            });
+        }
+
+        window.onload = function() {
+            populateWordBank();
+            renderTasks();
+            
+            // CHECK LOCAL STORAGE
+            try {
+                const savedState = localStorage.getItem(STORAGE_KEY);
+                if(savedState) {
+                    restoreState(JSON.parse(savedState));
+                }
+            } catch(e) {
+                console.warn("Storage access issue:", e);
+            }
+        }
+
+        function submitAndLock() {
+            if(!confirm("Are you ready to submit? You cannot change answers afterwards.")) return;
+            performGrading(false); 
+        }
+
+        function restoreState(data) {
+            try {
+                if(data.studentName) document.getElementById('student-name').value = data.studentName;
+                if(data.timestamp) document.getElementById('timestamp-final').innerText = data.timestamp;
+                
+                const selects = document.querySelectorAll('select');
+                selects.forEach((s, index) => {
+                    if(data.answers && data.answers[index] !== undefined) {
+                        s.value = data.answers[index];
+                    }
+                });
+
+                performGrading(true);
+            } catch(e) { console.error(e); }
+        }
+
+        function performGrading(isRestoring) {
+            try {
+                let scores = { t1: 0, t2: 0, t3: 0, t4:0, t5: 0 };
+                let totals = { 
+                    t1: task1Data.length, 
+                    t2: task2Data.length, 
+                    t3: task3Data.length, 
+                    t4: task4Data.length, // Added T4
+                    t5: task5Data.length 
+                };
+                let grandTotal = 0;
+                let grandMax = totals.t1 + totals.t2 + totals.t3 + totals.t4 + totals.t5;
+                let answersToSave = [];
+
+                const selects = document.querySelectorAll('select');
+                
+                selects.forEach(s => {
+                    answersToSave.push(s.value);
+                    s.disabled = true; 
+                    const nameInput = document.getElementById('student-name');
+                    if(nameInput) nameInput.disabled = true;
+
+                    let isCorrect = (s.value === s.dataset.correct);
+                    
+                    let section = "";
+                    const p1 = s.parentElement;
+                    const p2 = p1 ? p1.parentElement : null;
+                    const p3 = p2 ? p2.parentElement : null;
+
+                    if (p3 && p3.id === "task-1") section = "t1";
+                    else if (p2 && p2.id === "task-2") section = "t2";
+                    else if (p2 && p2.id === "task-3") section = "t3";
+                    else if (s.dataset.section === "task4") section = "t4"; // Detect T4
+                    else if (s.dataset.section === "task5") section = "t5";
+
+                    if (isCorrect) {
+                        if(section) scores[section]++;
+                        grandTotal++;
+                        s.classList.add('bg-green-100', 'border-green-500', 'text-green-800', 'font-bold');
+                        if(!s.nextSibling || s.nextSibling.tagName !== "SPAN") {
+                            let check = document.createElement('span');
+                            check.innerHTML = "✓"; check.className = "text-green-600 font-bold ml-2";
+                            s.parentNode.appendChild(check);
+                        }
+                    } else {
+                        s.classList.add('bg-red-50', 'border-red-400', 'text-red-800');
+                        let hasLabel = false;
+                        if(s.nextSibling && s.nextSibling.tagName === "DIV" && s.nextSibling.textContent.startsWith("Correct:")) hasLabel = true;
+                        
+                        if(!hasLabel) {
+                            let corr = document.createElement('div');
+                            corr.innerHTML = `Correct: ${s.dataset.correct}`; 
+                            corr.className = "text-xs text-green-700 font-bold mt-1 bg-green-50 p-1 rounded inline-block border border-green-200";
+                            if(s.nextSibling) s.parentNode.insertBefore(corr, s.nextSibling);
+                            else s.parentNode.appendChild(corr);
+                        }
+                    }
+                });
+
+                document.getElementById('score-t1').innerText = `${scores.t1}/${totals.t1}`;
+                document.getElementById('score-t2').innerText = `${scores.t2}/${totals.t2}`;
+                document.getElementById('score-t3').innerText = `${scores.t3}/${totals.t3}`;
+                document.getElementById('score-t4').innerText = `${scores.t4}/${totals.t4}`; // Update T4 Score
+                document.getElementById('score-t5').innerText = `${scores.t5}/${totals.t5}`;
+                
+                let finalPercent = Math.round((grandTotal / grandMax) * 100);
+                document.getElementById('total-grade').innerText = finalPercent + "%";
+                
+                if(!isRestoring) {
+                    document.getElementById('timestamp-final').innerText = new Date().toLocaleString();
+                }
+
+                let report = document.getElementById('report-card');
+                report.classList.remove('hidden');
+                document.getElementById('check-btn').classList.add('hidden');
+                document.getElementById('print-btn').classList.remove('hidden');
+
+                if(!isRestoring) {
+                    setTimeout(() => report.scrollIntoView({ behavior: 'smooth' }), 100);
+                    try {
+                        const state = {
+                            studentName: document.getElementById('student-name').value,
+                            answers: answersToSave,
+                            timestamp: document.getElementById('timestamp-final').innerText
+                        };
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                    } catch(storageError) { console.warn(storageError); }
+                }
+
+            } catch(e) {
+                console.error("Grading failed:", e);
+                alert("An error occurred during grading. Please screenshot this page.");
+            }
+        }
+    </script>
+</body>
+</html>
